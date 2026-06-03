@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cafe Lounge</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+
+  <!-- SCREEN 1: SPLASH -->
+  <div class="screen active" id="splash">
+    <div class="splash-logo">The Cafe Lounge</div>
+    <div class="splash-tagline">crafted with love</div>
+    <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+  </div>
+
+  <!-- SCREEN 2: LOGIN -->
+  <div class="screen" id="login">
+    <div class="login-content">
+      <div class="login-label">Login:</div>
+      <input class="login-input" type="email" id="emailInput" placeholder="mail id"
+        onblur="if(this.value.includes('@')) goTo('otp')">
+      <div class="login-label">Password</div>
+      <input class="login-input" type="password" placeholder="••••••••"
+        onkeydown="if(event.key==='Enter') goTo('otp')">
+      <div class="login-actions">
+        <span class="link-text">Forgot password</span>
+        <button class="signin-btn" onclick="goTo('otp')">sign in</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: OTP -->
+  <div class="screen" id="otp">
+    <div class="otp-top">
+      <div class="otp-title">OTP Verification</div>
+      <div class="otp-sub">We have sent you the verification code to<br>your mail please check:</div>
+      <div class="otp-boxes">
+        <div class="otp-box" id="b0"></div>
+        <div class="otp-box" id="b1"></div>
+        <div class="otp-box" id="b2"></div>
+        <div class="otp-box" id="b3"></div>
+        <div class="otp-box" id="b4"></div>
+        <div class="otp-box" id="b5"></div>
+      </div>
+    </div>
+    <div class="otp-bottom">
+      <div class="numpad">
+        <button class="num-btn" onclick="numPress('1')">1</button>
+        <button class="num-btn" onclick="numPress('2')">2</button>
+        <button class="num-btn" onclick="numPress('3')">3</button>
+        <button class="num-btn" onclick="numPress('4')">4</button>
+        <button class="num-btn" onclick="numPress('5')">5</button>
+        <button class="num-btn" onclick="numPress('6')">6</button>
+        <button class="num-btn" onclick="numPress('7')">7</button>
+        <button class="num-btn" onclick="numPress('8')">8</button>
+        <button class="num-btn" onclick="numPress('9')">9</button>
+        <button class="num-btn hidden"></button>
+        <button class="num-btn" onclick="numPress('0')">0</button>
+        <button class="num-btn" onclick="numDel()">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: HOME / MENU -->
+  <div class="screen" id="home">
+    <div class="home-header">
+      <div class="home-title">Food:</div>
+      <button class="cart-icon-btn" onclick="goTo('cart')">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+    <div class="specials-label">Our Specials</div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <div class="rec-label">Recommended for you</div>
+    <div class="rec-grid" id="recGrid"></div>
+  </div>
+
+  <!-- SCREEN 5: SUB MENU -->
+  <div class="screen" id="submenu">
+    <div class="sub-header">
+      <button class="back-btn" onclick="goBack('home')">←</button>
+      <div class="sub-title" id="subTitle"></div>
+      <div style="flex:1"></div>
+      <button class="cart-icon-btn" onclick="goTo('cart')">
+        🛒<span class="cart-badge" id="cartBadge2">0</span>
+      </button>
+    </div>
+    <div class="sub-items" id="subItems"></div>
+  </div>
+
+  <!-- SCREEN 6: CART -->
+  <div class="screen" id="cart">
+    <div class="cart-header">
+      <button class="back-btn" onclick="goBack('home')">←</button>
+      <div class="cart-header-title">Your Cart</div>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+  </div>
+
+  <!-- SCREEN 7: PAYMENT -->
+  <div class="screen" id="payment">
+    <div class="pay-header">
+      <button class="back-btn" onclick="goBack('cart')">←</button>
+      <div class="pay-header-title">Payment</div>
+    </div>
+    <div class="pay-body" id="payBody"></div>
+  </div>
+
+  <!-- SCREEN 8: SUCCESS -->
+  <div class="screen" id="success">
+    <div class="success-icon">✅</div>
+    <div class="success-title">Order Placed!</div>
+    <div class="success-msg">Your order is being prepared.<br>Estimated time: 15–20 mins</div>
+    <div class="success-order">
+      <div class="success-order-id">Order ID</div>
+      <div class="success-order-num" id="orderId">#CL-0000</div>
+    </div>
+    <button class="back-home-btn" onclick="resetAndGoHome()">Back to Menu</button>
+  </div>
+
+    <!-- SCREEN 9: HISTORY -->
+  <div class="screen" id="history">
+    <div class="cart-header">
+      <button class="back-btn" onclick="goBack('home')">←</button>
+      <div class="cart-header-title">Order History</div>
+    </div>
+    <div class="cart-body" id="historyBody"></div>
+  </div>
+
+    <!-- BOTTOM NAV -->
+  <div class="bottom-nav" id="bottomNav">
+    <div class="nav-item active" onclick="goTo('home')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </div>
+    <div class="nav-item" onclick="goTo('cart')">
+      <span class="nav-icon">🛒</span>
+      <span class="nav-label">Cart</span>
+    </div>
+    <div class="nav-item" onclick="goTo('history')">
+      <span class="nav-icon">🕘</span>
+      <span class="nav-label">History</span>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
